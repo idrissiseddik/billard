@@ -985,9 +985,11 @@ function App() {
     const W = g.width, H = g.height;
     if (!W || !H) return;
     // Calcule un rayon sûr qui garantit que le triangle rentre toujours sans chevauchement sur mobile et desktop
-    const maxRByWidth = (W - BORDER * 2) / 14;
-    const maxRByHeight = (H - BORDER * 2) / 11;
-    const ballR = Math.max(7, Math.min(Math.min(W, H) * 0.035, maxRByWidth, maxRByHeight));
+    const isMobile = W < 600;
+    const maxRByWidth = (W - BORDER * 2) / (isMobile ? 20 : 14);
+    const maxRByHeight = (H - BORDER * 2) / (isMobile ? 16 : 11);
+    const factor = isMobile ? 0.025 : 0.035;
+    const ballR = Math.max(6, Math.min(Math.min(W, H) * factor, maxRByWidth, maxRByHeight));
     const pR = ballR * 1.6, off = pR * 0.7;
     g.pockets = [
       { x: off, y: off, r: pR }, { x: W/2, y: off, r: pR }, { x: W-off, y: off, r: pR },
@@ -1037,7 +1039,11 @@ function App() {
       const oldBalls = gameRef.current.balls.map(b => ({...b, rx: b.x / oldW, ry: b.y / oldH}));
       setupCanvas();
       const W = gameRef.current.width, H = gameRef.current.height;
-      const ballR = Math.max(9, Math.min(W, H) * 0.035);
+      const isMobile = W < 600;
+      const maxRByWidth = (W - BORDER * 2) / (isMobile ? 20 : 14);
+      const maxRByHeight = (H - BORDER * 2) / (isMobile ? 16 : 11);
+      const factor = isMobile ? 0.025 : 0.035;
+      const ballR = Math.max(6, Math.min(Math.min(W, H) * factor, maxRByWidth, maxRByHeight));
       const pR = ballR * 1.6, off = pR * 0.7;
       gameRef.current.pockets = [
         { x: off, y: off, r: pR }, { x: W/2, y: off, r: pR }, { x: W-off, y: off, r: pR },
